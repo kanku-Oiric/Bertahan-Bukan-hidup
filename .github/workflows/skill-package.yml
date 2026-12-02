@@ -1,7 +1,9 @@
-# Uji skill argument-battle-royale, lalu terbitkan zip yang siap diunggah ke
-# Claude.ai sebagai aset release "skill-latest" setiap kali main berubah.
+# Uji skill argument-battle-royale, kantor-riset-sosial, dan kantor-riset-sains, lalu terbitkan zip yang siap
+# diunggah ke Claude.ai sebagai aset release "skill-latest" setiap kali main berubah.
 # Tautan unduhan tetap:
 #   https://github.com/<pemilik>/<repo>/releases/download/skill-latest/argument-battle-royale.zip
+#   https://github.com/<pemilik>/<repo>/releases/download/skill-latest/kantor-riset-sosial.zip
+#   https://github.com/<pemilik>/<repo>/releases/download/skill-latest/kantor-riset-sains.zip
 name: Paket skill
 
 on:
@@ -9,11 +11,17 @@ on:
     branches: [main]
     paths:
       - ".claude/skills/argument-battle-royale/**"
+      - ".claude/skills/kantor-riset-*/**"
+      - ".claude/agents/**"
+      - "kantor-riset/**"
       - ".github/scripts/package_skill.py"
       - ".github/workflows/skill-package.yml"
   pull_request:
     paths:
       - ".claude/skills/argument-battle-royale/**"
+      - ".claude/skills/kantor-riset-*/**"
+      - ".claude/agents/**"
+      - "kantor-riset/**"
       - ".github/scripts/package_skill.py"
       - ".github/workflows/skill-package.yml"
   workflow_dispatch:
@@ -37,14 +45,20 @@ jobs:
       - name: Uji engine end-to-end
         run: python3 .claude/skills/argument-battle-royale/scripts/selftest.py
 
+      - name: Uji Kantor Riset (skill tersusun dari sumber bersama, lalu selftest kedua kantor)
+        run: |
+          python3 kantor-riset/build.py --check
+          python3 .claude/skills/kantor-riset-sosial/scripts/selftest.py
+          python3 .claude/skills/kantor-riset-sains/scripts/selftest.py
+
       - name: Bangun zip untuk Claude.ai
         run: python3 .github/scripts/package_skill.py dist
 
       - name: Simpan zip sebagai artifact workflow
         uses: actions/upload-artifact@v4
         with:
-          name: argument-battle-royale
-          path: dist/argument-battle-royale.zip
+          name: skills
+          path: dist/*.zip
 
       - name: Terbitkan ke release skill-latest
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -52,7 +66,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          notes="Skill argument-battle-royale siap diunggah ke Claude.ai (Skills → Upload a skill).
+          notes="Skill argument-battle-royale, kantor-riset-sosial, dan kantor-riset-sains siap diunggah ke Claude.ai (Skills → Upload a skill), satu zip per skill.
           Dibangun otomatis dari commit ${GITHUB_SHA::7}. Jangan pakai tombol Code → Download ZIP: zip itu berisi seluruh repo dan akan ditolak Claude.ai."
           if gh release view skill-latest >/dev/null 2>&1; then
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/skill-latest" -f sha="$GITHUB_SHA" -F force=true
@@ -60,4 +74,4 @@ jobs:
           else
             gh release create skill-latest --target "$GITHUB_SHA" --title "Skill untuk Claude.ai" --notes "$notes"
           fi
-          gh release upload skill-latest dist/argument-battle-royale.zip --clobber
+          gh release upload skill-latest dist/*.zip --clobber

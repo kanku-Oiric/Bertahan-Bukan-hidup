@@ -1,0 +1,1 @@
+**Mode bukti: internal (tanpa penelusuran web).** Jangan mencantumkan sumber, sitasi `[S#]`, URL, DOI, atau angka spesifik yang tidak dapat Anda pastikan. Tulis dari pengetahuan umum yang mapan di bidang ini, tandai bagian yang tidak pasti, dan sebutkan jenis sumber yang perlu dicek pembaca.

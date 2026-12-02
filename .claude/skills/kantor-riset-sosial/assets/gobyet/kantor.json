@@ -1,0 +1,334 @@
+{
+ "format": "kantor-riset-gobyet/1",
+ "canvas": {
+  "w": 64,
+  "h": 64
+ },
+ "anchor": {
+  "x": 28,
+  "baseline": 59,
+  "facing": "right"
+ },
+ "source": {
+  "repo": "kanku-Oiric/Gobyet",
+  "path": "v2",
+  "commit": "d24d0cb"
+ },
+ "chars": {
+  "lawyer": {
+   "name": "Lawyer Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/lawyer/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "jas gelap, kitab hukum, berkas",
+     "sheet": "sheets/lawyer/idle.png"
+    },
+    "object": {
+     "n": 10,
+     "ms": 100,
+     "loop": false,
+     "label": "keberatan! menunjuk keras",
+     "sheet": "sheets/lawyer/object.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/lawyer/victory.png"
+    }
+   }
+  },
+  "economist": {
+   "name": "Economist Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/economist/defeat.png"
+    },
+    "graph": {
+     "n": 12,
+     "ms": 120,
+     "loop": true,
+     "label": "menunjuk grafik yang naik",
+     "sheet": "sheets/economist/graph.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "pelindung mata hijau, kalkulator, buku besar, grafik",
+     "sheet": "sheets/economist/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/economist/victory.png"
+    }
+   }
+  },
+  "philosopher": {
+   "name": "Philosopher Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "arguing": {
+     "n": 12,
+     "ms": 110,
+     "loop": true,
+     "label": "berargumen dengan tangan bergerak",
+     "sheet": "sheets/philosopher/arguing.png"
+    },
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/philosopher/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "gulungan di tangan, toga",
+     "sheet": "sheets/philosopher/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/philosopher/victory.png"
+    }
+   }
+  },
+  "researcher": {
+   "name": "Researcher Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "compare": {
+     "n": 12,
+     "ms": 130,
+     "loop": true,
+     "label": "membandingkan sumber",
+     "sheet": "sheets/researcher/compare.png"
+    },
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/researcher/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "memeluk tumpukan buku",
+     "sheet": "sheets/researcher/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/researcher/victory.png"
+    }
+   }
+  },
+  "skeptic": {
+   "name": "Skeptic Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/skeptic/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "alis terangkat, monokel, kaca pembesar",
+     "sheet": "sheets/skeptic/idle.png"
+    },
+    "inspect": {
+     "n": 14,
+     "ms": 150,
+     "loop": false,
+     "label": "melihat klaim, diam, menyipit, menunjuk premis",
+     "sheet": "sheets/skeptic/inspect.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/skeptic/victory.png"
+    }
+   }
+  },
+  "psychologist": {
+   "name": "Psychologist Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "analyze": {
+     "n": 12,
+     "ms": 120,
+     "loop": true,
+     "label": "menunjukkan kartu bercak tinta: apa yang kamu lihat?",
+     "sheet": "sheets/psychologist/analyze.png"
+    },
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "lesu di kursi, buku catatan jatuh",
+     "sheet": "sheets/psychologist/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "duduk di kursi berlengan, kardigan, kacamata besar, buku catatan",
+     "sheet": "sheets/psychologist/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/psychologist/victory.png"
+    }
+   }
+  },
+  "historian": {
+   "name": "Historian Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/historian/defeat.png"
+    },
+    "discover": {
+     "n": 12,
+     "ms": 120,
+     "loop": true,
+     "label": "membentangkan lini masa: menemukan!",
+     "sheet": "sheets/historian/discover.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "jaket wol, kacamata bundar, kotak arsip",
+     "sheet": "sheets/historian/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/historian/victory.png"
+    }
+   }
+  },
+  "sociologist": {
+   "name": "Sociologist Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "analyze": {
+     "n": 12,
+     "ms": 120,
+     "loop": true,
+     "label": "menjelaskan jaringan sosial",
+     "sheet": "sheets/sociologist/analyze.png"
+    },
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/sociologist/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "papan diagram jaringan, papan klip, syal",
+     "sheet": "sheets/sociologist/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/sociologist/victory.png"
+    }
+   }
+  },
+  "detective": {
+   "name": "Detective Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/detective/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "topi deerstalker, mantel berjubah, kaca pembesar",
+     "sheet": "sheets/detective/idle.png"
+    },
+    "point": {
+     "n": 10,
+     "ms": 110,
+     "loop": false,
+     "label": "menunjuk pelaku",
+     "sheet": "sheets/detective/point.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/detective/victory.png"
+    }
+   }
+  }
+ }
+}

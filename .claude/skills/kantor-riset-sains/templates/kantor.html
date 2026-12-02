@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__KR_TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Silkscreen&display=swap">
+<style>
+/* Kantor Riset: satu kolom. Kepala halaman, lantai kantor pixel (kanvas) dengan pegawai Gobyet di meja masing-masing,
+   jalur tahap, lalu umpan aktivitas + angka, daftar pegawai, dan kartu hasil. Warna lantai dan dinding dari office.json. */
+:root {
+  --bg: #f4f3ef; --surface: #ffffff; --ink: #1d1f26; --muted: #5d6170; --line: #dddbd3;
+  --accent: #c8553d; --ok: #23845a; --warn: #a8670f; --bad: #b83a24; --work: #2d6cdf;
+  --stage: #1b1d26; --stage-ink: #eceae4; --stage-dim: #a3a3ad;
+  --f-pixel: "Silkscreen", "Courier New", monospace;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111318; --surface: #1a1d25; --ink: #eceae4; --muted: #a3a6b4; --line: #2b2f3b;
+    --accent: #ff8a6b; --ok: #4cc58d; --warn: #f2b84b; --bad: #ff7a61; --work: #7fa8ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #1a1d25; --ink: #eceae4; --muted: #a3a6b4; --line: #2b2f3b;
+  --accent: #ff8a6b; --ok: #4cc58d; --warn: #f2b84b; --bad: #ff7a61; --work: #7fa8ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 18px; }
+.wrap > * { min-width: 0; }
+.eyebrow { font: 12px/1.2 var(--f-pixel); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font-size: clamp(21px, 3.4vw, 30px); line-height: 1.2; margin: 6px 0 0; text-wrap: balance; }
+h2 { font: 12px/1.2 var(--f-pixel); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 6px 0 0; max-width: 72ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.pill { font: 600 12px/1 var(--f-data); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.pill.live { color: #fff; background: var(--ok); border-color: var(--ok); }
+.pill.done { color: #fff; background: var(--accent); border-color: var(--accent); }
+.pill.bad { color: #fff; background: var(--bad); border-color: var(--bad); }
+.stage { background: var(--stage); color: var(--stage-ink); border-radius: 14px; overflow: hidden; }
+.screen { display: grid; place-items: center; padding: 12px; overflow: hidden; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; max-width: 100%; height: auto; }
+.caption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.08);
+  font: 13px/1.4 var(--f-data); color: var(--stage-dim); }
+.caption b { color: var(--stage-ink); font-weight: 600; }
+.track { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.track li { font: 12px/1 var(--f-data); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+.track li.selesai { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.track li.aktif { color: var(--ink); border-color: var(--work); box-shadow: inset 0 0 0 1px var(--work); font-weight: 600; }
+.grid2 { display: grid; gap: 18px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+@media (max-width: 720px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 360px; overflow: auto; }
+.feed li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; }
+.feed .dot { width: 9px; height: 9px; border-radius: 2px; margin-top: 6px; background: var(--muted); }
+.feed .mulai .dot { background: var(--work); } .feed .selesai .dot { background: var(--ok); }
+.feed .gagal .dot { background: var(--bad); } .feed .ulang .dot { background: var(--warn); }
+.feed time { display: block; font: 11px/1.3 var(--f-data); color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.stats div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stats dt { font-size: 12px; color: var(--muted); }
+.stats dd { margin: 2px 0 0; font: 600 22px/1.1 var(--f-data); font-variant-numeric: tabular-nums; }
+.staff { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.staff li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; }
+.staff .nm { font-weight: 600; }
+.staff .ks { font-size: 12px; color: var(--muted); }
+.staff .st { font: 12px/1.3 var(--f-data); }
+.st.kerja { color: var(--work); } .st.selesai { color: var(--ok); } .st.gagal { color: var(--bad); } .st.idle { color: var(--muted); }
+.result h3 { font-size: 20px; line-height: 1.3; margin: 0 0 8px; }
+.result p { margin: 0 0 10px; max-width: 75ch; white-space: pre-line; }
+.warn { border-left: 3px solid var(--warn); padding: 6px 10px; margin: 6px 0; color: var(--ink); background: color-mix(in srgb, var(--warn) 10%, transparent); border-radius: 0 6px 6px 0; }
+.src { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.src li { font-size: 14px; overflow-wrap: anywhere; }
+.src .id { font: 600 12px/1 var(--f-data); color: var(--accent); margin-right: 6px; }
+.badge { font: 11px/1 var(--f-data); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; margin-left: 6px; color: var(--muted); white-space: nowrap; }
+.badge.terverifikasi { color: var(--ok); } .badge.sebagian, .badge.tidak_dapat_diakses, .badge.belum_dicek { color: var(--warn); }
+a { color: var(--work); }
+.path { font: 12px/1.4 var(--f-data); color: var(--muted); overflow-wrap: anywhere; }
+.blocked { border-color: var(--bad); }
+.foot { font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <section class="stage" aria-label="Lantai kantor">
+    <div class="screen"><canvas id="cv" width="256" height="256" role="img" aria-label="Kantor pixel: pegawai Gobyet bekerja di meja masing-masing"></canvas></div>
+    <div class="caption"><span id="capL"></span><span id="capR"></span></div>
+  </section>
+
+  <section aria-labelledby="hTrack"><h2 id="hTrack">Tahap</h2><ol class="track" id="track"></ol></section>
+
+  <section class="card blocked" id="blocked" hidden><h2>Kantor terhenti</h2><p id="blkReason"></p><p class="foot" id="blkHint"></p></section>
+
+  <section class="card result" id="result" hidden aria-labelledby="hResult">
+    <h2 id="hResult">Hasil</h2>
+    <h3 id="resTitle"></h3>
+    <div id="resWarn"></div>
+    <p id="resSummary"></p>
+    <p id="resReview" class="foot"></p>
+    <h2 style="margin-top:14px">Sumber yang dikutip</h2>
+    <ul class="src" id="resSrc"></ul>
+    <p class="path" id="resPath"></p>
+  </section>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="hFeed"><h2 id="hFeed">Aktivitas</h2><ul class="feed" id="feed" aria-live="polite"></ul></section>
+    <section class="card" aria-labelledby="hStats"><h2 id="hStats">Angka</h2><dl class="stats" id="stats"></dl></section>
+  </div>
+
+  <section class="card" aria-labelledby="hStaff"><h2 id="hStaff">Pegawai</h2><ul class="staff" id="staff"></ul></section>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script id="kr-data" type="application/json">__KR_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("kr-data").textContent);
+  var R = D.run, OF = D.office, SP = D.sprites;
+  var W = OF.warna || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var liveSrc = location.protocol === "file:" ? "file" : null;
+
+  function el(tag, cls, s) { var e = document.createElement(tag); if (cls) e.className = cls; if (s != null) e.textContent = String(s); return e; }
+  function text(e, s) { e.textContent = s == null ? "" : String(s); }
+  function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+  function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : null; }
+  var STATUS = { kerja: "sedang bekerja", selesai: "selesai", idle: "menunggu giliran", gagal: "tertahan" };
+  var SRCSTAT = { terverifikasi: "terverifikasi", sebagian: "sebagian cocok", tidak_dapat_diakses: "belum terverifikasi", belum_dicek: "belum dicek", tidak_cocok: "dikeluarkan" };
+
+  // ---------- teks halaman ----------
+  function renderText() {
+    text($("eyebrow"), OF.nama + (R.demo ? " · pratinjau contoh" : ""));
+    text($("title"), R.judul || R.permintaan);
+    text($("subtitle"), R.pertanyaan || (R.judul ? R.permintaan : OF.slogan));
+    var meta = $("meta"); clear(meta);
+    var st = R.demo ? ["Contoh", ""] : R.blocked ? ["Terhenti", "bad"] : R.done ? ["Selesai", "done"] : liveSrc === "db" ? ["Live", "live"] : ["Cuplikan", ""];
+    meta.appendChild(el("span", "pill " + st[1], st[0]));
+    [R.jenis_label, "kedalaman " + R.kedalaman, R.bukti === "web" ? "bukti web" : "tanpa web"].forEach(function (t) { meta.appendChild(el("span", "pill", t)); });
+    var working = R.staf.filter(function (s) { return s.status === "kerja"; }).length;
+    text($("capL"), "");
+    $("capL").appendChild(el("b", null, R.phase_label));
+    $("capL").appendChild(document.createTextNode(working ? " · " + working + " pegawai sedang bekerja" : (R.done ? " · laporan siap" : "")));
+    text($("capR"), R.angka.paket_selesai + "/" + R.angka.paket_total + " paket");
+    var tr = $("track"); clear(tr);
+    R.tahap.forEach(function (t) { var li = el("li", t.status, t.label); if (t.status === "aktif") li.setAttribute("aria-current", "step"); tr.appendChild(li); });
+    var feed = $("feed"); clear(feed);
+    R.feed.slice().reverse().slice(0, 40).forEach(function (f) {
+      var li = el("li", f.kind || "info"); li.appendChild(el("span", "dot"));
+      var body = el("div"); body.appendChild(el("span", null, f.teks));
+      var t = el("time", null, (f.at || "").replace("T", " ").slice(0, 16)); if (f.at) t.setAttribute("datetime", f.at); body.appendChild(t);
+      li.appendChild(body); feed.appendChild(li);
+    });
+    if (!R.feed.length) feed.appendChild(el("li", null, "Belum ada aktivitas."));
+    var a = R.angka, ss = a.status_sumber || {};
+    var stats = [["Sumber ditemukan", a.sumber], ["Terverifikasi", ss.terverifikasi || 0], ["Sebagian / belum dicek", (ss.sebagian || 0) + (ss.tidak_dapat_diakses || 0) + (ss.belum_dicek || 0)],
+      ["Dikeluarkan", ss.tidak_cocok || 0], ["Paket selesai", a.paket_selesai + " / " + a.paket_total], ["Putaran review", a.review_putaran]];
+    var dl = $("stats"); clear(dl);
+    stats.forEach(function (s) { var d = el("div"); d.appendChild(el("dt", null, s[0])); d.appendChild(el("dd", null, s[1])); dl.appendChild(d); });
+    var ul = $("staff"); clear(ul);
+    R.staf.forEach(function (s) {
+      var li = el("li"); li.appendChild(el("span", "nm", s.nama)); li.appendChild(el("span", "ks", s.keahlian));
+      var stx = R.done && s.status === "idle" ? "tidak bertugas di pekerjaan ini" : STATUS[s.status] + (s.tugas ? ": " + s.tugas : "");
+      li.appendChild(el("span", "st " + s.status, stx)); ul.appendChild(li);
+    });
+    $("blocked").hidden = !R.blocked;
+    if (R.blocked) { text($("blkReason"), R.blocked.reason); text($("blkHint"), R.blocked.hint); }
+    var H = R.hasil;
+    $("result").hidden = !(R.done && H);
+    if (R.done && H) {
+      text($("resTitle"), H.judul);
+      var w = $("resWarn"); clear(w); (H.peringatan || []).forEach(function (p) { w.appendChild(el("p", "warn", p)); });
+      text($("resSummary"), H.ringkasan);
+      text($("resReview"), H.review ? "Skor review akhir " + String(H.review.rerata).replace(".", ",") + "/5 setelah " + H.review.putaran + " putaran." : "Tanpa review.");
+      var sl = $("resSrc"); clear(sl);
+      (H.sumber || []).forEach(function (s) {
+        var li = el("li"); li.appendChild(el("span", "id", s.id));
+        var u = safeUrl(s.url);
+        if (u) { var a2 = el("a", null, s.judul); a2.href = u; a2.target = "_blank"; a2.rel = "noopener noreferrer"; li.appendChild(a2); } else li.appendChild(el("span", null, s.judul));
+        if (s.tahun) li.appendChild(document.createTextNode(" (" + s.tahun + ")"));
+        li.appendChild(el("span", "badge " + s.status, SRCSTAT[s.status] || s.status)); sl.appendChild(li);
+      });
+      if (!(H.sumber || []).length) sl.appendChild(el("li", null, R.bukti === "web" ? "Tidak ada sumber yang dikutip." : "Mode tanpa web: laporan tidak memakai sitasi."));
+      text($("resPath"), "Laporan lengkap: " + H.laporan);
+    }
+    text($("foot"), R.demo ? "Pratinjau dengan data contoh. Jalankan kantor.py page --run DIR untuk halaman sebuah run." :
+      "Diperbarui " + (R.updated_at || "").replace("T", " ").slice(0, 16) + " UTC. Agen AI membantu riset; periksa sumber penting secara langsung.");
+  }
+
+  // ---------- kanvas kantor ----------
+  var cv = $("cv"), ctx = cv.getContext("2d");
+  var CELL_W = 84, CELL_H = 82, WALL = 34, PAD = 10;
+  var rows = OF.tata_letak, cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+  var WW = cols * CELL_W + PAD * 2, WH = WALL + rows.length * CELL_H + PAD;
+  var scale = 1, clock = 0, IMG = {}, flash = {}, lastFeed = -1;
+  function img(src) { if (!IMG[src]) { var i = new Image(); i.src = src; IMG[src] = i; } return IMG[src]; }
+  if (SP) Object.keys(SP.chars).forEach(function (c) { var st = SP.chars[c].states; Object.keys(st).forEach(function (k) { img(st[k].src); }); });
+  function staffById() { var m = {}; R.staf.forEach(function (s) { m[s.id] = s; }); return m; }
+
+  function fit() {
+    var box = cv.parentNode.clientWidth - 24;
+    scale = Math.max(1, Math.min(4, Math.floor(box / WW)));
+    cv.width = WW * scale; cv.height = WH * scale; cv.style.width = cv.width + "px";
+    draw();
+  }
+  function rect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(x * scale, y * scale, w * scale, h * scale); }
+
+  function drawRoom() {
+    var fl = W.lantai || "#d9c3a0", fl2 = W.lantai2 || "#cfb68e", wall = W.dinding || "#7a4f3a", wall2 = W.dinding2 || "#5e3b2b", acc = W.aksen || "#c8553d";
+    rect(0, 0, WW, WALL, wall); rect(0, WALL - 4, WW, 4, wall2);
+    for (var y = WALL; y < WH; y += 8) for (var x = 0; x < WW; x += 8) rect(x, y, 8, 8, ((x + y) / 8) % 2 ? fl : fl2);
+    // jendela, rak, jam, papan nama
+    for (var i = 0; i < 3; i++) {
+      var wx = 22 + i * Math.floor((WW - 60) / 3) + 10;
+      rect(wx, 6, 30, 18, "#2b3440"); rect(wx + 2, 8, 26, 14, "#9fd3ea"); rect(wx + 14, 8, 2, 14, "#2b3440"); rect(wx + 2, 14, 26, 2, "#2b3440");
+    }
+    rect(4, 8, 12, 20, "#3e2a1f"); for (var b = 0; b < 4; b++) rect(5 + b * 3, 10, 2, 6, ["#c8553d", "#2f7f6e", "#e2b54a", "#3b6ea8"][b]);
+    for (var b2 = 0; b2 < 3; b2++) rect(5 + b2 * 3 + 1, 19, 2, 7, ["#3b6ea8", "#c8553d", "#7a6ad8"][b2]);
+    rect(WW - 16, 8, 10, 10, "#f4efe2"); rect(WW - 12, 10, 2, 4, "#222"); rect(WW - 12, 13, 4, 1, "#222");
+    rect(WW - 40, WALL - 14, 2, 10, "#5a3b22"); rect(WW - 46, WALL - 22, 14, 10, "#3f8f4f"); rect(WW - 44, WALL - 26, 10, 6, "#4fae5f");
+    rect(WW / 2 - 30, 26, 60, 3, acc);
+  }
+
+  function frameOf(st, t, loop) {
+    var k = Math.floor(t / st.ms);
+    return loop ? ((k % st.n) + st.n) % st.n : Math.min(st.n - 1, Math.max(0, k));
+  }
+
+  function drawPerson(s, cx, base) {
+    var c = SP && SP.chars[s.char];
+    var role = s.status === "kerja" ? "kerja" : s.status === "gagal" ? "gagal" : (R.done && s.status === "selesai") ? "selesai" : "idle";
+    var st = c && (c.states[role] || c.states.idle);
+    if (st) {
+      var im = img(st.src);
+      if (im.complete && im.naturalWidth) {
+        var cw = SP.canvas.w, ch = SP.canvas.h, ax = SP.anchor.x, bl = SP.anchor.baseline;
+        var loop = role === "gagal" ? false : true;
+        var k = reduce ? 0 : frameOf(st, clock + (s.id.length * 137), loop);
+        ctx.drawImage(im, k * cw, 0, cw, ch, (cx - ax) * scale, (base - bl) * scale, cw * scale, ch * scale);
+        return;
+      }
+    }
+    // figur pengganti bila sprite tidak ada
+    var hue = { kerja: "#2d6cdf", selesai: "#23845a", gagal: "#b83a24", idle: "#8a8f9c" }[s.status];
+    rect(cx - 8, base - 34, 16, 16, "#a8774f"); rect(cx - 10, base - 18, 20, 18, hue);
+  }
+
+  function drawDesk(cx, base, s) {
+    var m1 = W.meja || "#8a5a3b", m2 = W.meja2 || "#6b4329";
+    rect(cx - 28, base - 14, 56, 4, m1); rect(cx - 28, base - 10, 56, 14, m2); rect(cx - 26, base + 4, 4, 6, m2); rect(cx + 22, base + 4, 4, 6, m2);
+    rect(cx + 12, base - 17, 12, 3, "#f4efe2"); rect(cx + 14, base - 19, 10, 2, "#e8e1cf");
+    if (s.status === "kerja" && !reduce && Math.floor(clock / 250) % 2) rect(cx - 24, base - 17, 6, 3, "#ffd166");
+    if (flash[s.id] && clock - flash[s.id] < 1600) {
+      ctx.strokeStyle = "#ffd166"; ctx.lineWidth = Math.max(1, scale);
+      ctx.strokeRect((cx - 30) * scale, (base - 64) * scale, 60 * scale, 76 * scale);
+    }
+  }
+
+  function drawBubble(cx, top, s) {
+    var x = cx + 12, y = top;
+    var col = { kerja: "#2d6cdf", selesai: "#23845a", gagal: "#b83a24", idle: "#8a8f9c" }[s.status];
+    rect(x, y, 16, 11, "#ffffff"); rect(x + 1, y + 1, 14, 9, col); rect(x + 2, y + 11, 3, 2, "#ffffff");
+    if (s.status === "kerja") { var n = reduce ? 3 : 1 + Math.floor(clock / 300) % 3; for (var i = 0; i < n; i++) rect(x + 3 + i * 4, y + 5, 2, 2, "#fff"); }
+    else if (s.status === "selesai") { rect(x + 4, y + 5, 2, 2, "#fff"); rect(x + 6, y + 7, 2, 2, "#fff"); rect(x + 8, y + 5, 2, 2, "#fff"); rect(x + 10, y + 3, 2, 2, "#fff"); }
+    else if (s.status === "gagal") { rect(x + 7, y + 2, 2, 5, "#fff"); rect(x + 7, y + 8, 2, 1, "#fff"); }
+    else { rect(x + 5, y + 3, 6, 1, "#fff"); rect(x + 9, y + 4, 1, 2, "#fff"); rect(x + 5, y + 7, 6, 1, "#fff"); rect(x + 6, y + 6, 1, 1, "#fff"); }
+  }
+
+  function drawLabel(cx, y, s) {
+    // ukuran huruf mengecil sampai label muat di lebar meja (di ponsel skala 1 sekalipun)
+    var fam = document.fonts && document.fonts.check && document.fonts.check("10px Silkscreen") ? "Silkscreen" : "monospace";
+    var size = Math.max(8, 6 * scale), room = (CELL_W - 6) * scale;
+    ctx.font = size + "px " + fam;
+    while (size > 6 && ctx.measureText(s.label).width + 8 > room) { size--; ctx.font = size + "px " + fam; }
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var w = ctx.measureText(s.label).width + 8;
+    ctx.fillStyle = "rgba(20,20,26,0.78)"; ctx.fillRect(cx * scale - w / 2, y * scale, w, size + 4);
+    ctx.fillStyle = s.status === "kerja" ? "#a9c6ff" : s.status === "selesai" ? "#9de0bd" : s.status === "gagal" ? "#ffb3a6" : "#e6e4dc";
+    ctx.fillText(s.label, cx * scale, y * scale + 2);
+  }
+
+  function draw() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    drawRoom();
+    var map = staffById();
+    rows.forEach(function (row, r) {
+      var offset = (cols - row.length) * CELL_W / 2;
+      row.forEach(function (sid, c) {
+        var s = map[sid]; if (!s) return;
+        var cx = PAD + offset + c * CELL_W + CELL_W / 2, base = WALL + r * CELL_H + 58;
+        drawPerson(s, cx, base);
+        drawDesk(cx, base, s);
+        drawBubble(cx, base - 54, s);
+        drawLabel(cx, base + 10, s);
+      });
+    });
+  }
+
+  function apply(run) {
+    if (!run || run.kantor !== R.kantor) return;
+    var prev = R; R = run;
+    var news = (R.feed || []).filter(function (f) { return f.n > lastFeed; });
+    if (prev !== R) news.forEach(function (f) { flash[f.staf] = clock; });
+    if (R.feed.length) lastFeed = R.feed[R.feed.length - 1].n;
+    renderText(); draw();
+  }
+
+  if (R.feed.length) lastFeed = R.feed[R.feed.length - 1].n;
+  renderText();
+  window.addEventListener("resize", fit);
+  fit();
+  setInterval(function () { if (document.hidden) return; clock += 1000 / 10; draw(); }, 100);
+
+  // ---------- pembaruan live ----------
+  // database Artifact (orkestrator menulis dokumen kantor/live), atau berkas lokal yang dimuat ulang saat run berjalan
+  function watchDb() {
+    var c = window.claude;
+    if (R.demo || !c || typeof c.use !== "function") return;
+    Promise.resolve(c.use("db")).then(function (db) {
+      if (!db) return;
+      db.doc(D.live.collection + "/" + D.live.doc).onSnapshot(function (snap) {
+        if (!snap || !snap.exists) return;
+        var d = snap.data(), run;
+        if (!d || typeof d.summary !== "string") return;
+        try { run = JSON.parse(d.summary); } catch (e) { return; }
+        if (liveSrc !== "db") liveSrc = "db";
+        apply(run);
+      }, function () { /* tanpa akses: tetap tampilkan data tertanam */ });
+      liveSrc = "db"; renderText();
+    }, function () { /* tanpa database */ });
+  }
+  watchDb();
+  if (liveSrc === "file" && !R.done && !R.demo) setTimeout(function () { location.reload(); }, 8000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+ "id": "sosial",
+ "nama": "Kantor Riset Sosial",
+ "slogan": "Manusia, masyarakat, dan kebijakan — dengan bukti.",
+ "bidang": "ilmu sosial dan humaniora terapan: sosiologi, psikologi, ekonomi, sejarah, hukum dan kebijakan publik",
+ "warna": {
+  "lantai": "#d9c3a0",
+  "lantai2": "#cfb68e",
+  "dinding": "#7a4f3a",
+  "dinding2": "#5e3b2b",
+  "aksen": "#c8553d",
+  "meja": "#8a5a3b",
+  "meja2": "#6b4329"
+ },
+ "staf": {
+  "kepala": {
+   "char": "philosopher",
+   "nama": "Kepala Kantor",
+   "label": "Kepala",
+   "keahlian": "teori sosial, perumusan masalah, sintesis dan penulisan laporan",
+   "kerja": "arguing"
+  },
+  "metodolog": {
+   "char": "researcher",
+   "nama": "Metodolog",
+   "label": "Metodolog",
+   "keahlian": "metodologi penelitian sosial, tinjauan literatur, desain studi",
+   "kerja": "compare"
+  },
+  "verifikator": {
+   "char": "detective",
+   "nama": "Pemeriksa Sumber",
+   "label": "Pemeriksa",
+   "keahlian": "verifikasi sumber dan kutipan, cek fakta",
+   "kerja": "point"
+  },
+  "sosiolog": {
+   "char": "sociologist",
+   "nama": "Sosiolog",
+   "label": "Sosiolog",
+   "keahlian": "struktur sosial, jaringan, ketimpangan, budaya, kelompok dan institusi",
+   "kerja": "analyze"
+  },
+  "psikolog": {
+   "char": "psychologist",
+   "nama": "Psikolog",
+   "label": "Psikolog",
+   "keahlian": "perilaku, kognisi, emosi, kesehatan mental, psikologi sosial",
+   "kerja": "analyze"
+  },
+  "ekonom": {
+   "char": "economist",
+   "nama": "Ekonom",
+   "label": "Ekonom",
+   "keahlian": "ekonomi, pasar tenaga kerja, kemiskinan, kebijakan fiskal, analisis data kuantitatif",
+   "kerja": "graph"
+  },
+  "sejarawan": {
+   "char": "historian",
+   "nama": "Sejarawan",
+   "label": "Sejarawan",
+   "keahlian": "sejarah sosial dan politik, arsip, perubahan jangka panjang",
+   "kerja": "discover"
+  },
+  "ahli_hukum": {
+   "char": "lawyer",
+   "nama": "Ahli Hukum & Kebijakan",
+   "label": "Ahli Hukum",
+   "keahlian": "hukum, regulasi, kebijakan publik, hak asasi",
+   "kerja": "object"
+  },
+  "pengulas": {
+   "char": "skeptic",
+   "nama": "Pengulas",
+   "label": "Pengulas",
+   "keahlian": "telaah sejawat, logika argumen, bias dan kualitas bukti",
+   "kerja": "inspect"
+  }
+ },
+ "spesialis": [
+  "sosiolog",
+  "psikolog",
+  "ekonom",
+  "sejarawan",
+  "ahli_hukum",
+  "metodolog"
+ ],
+ "peran": {
+  "brief": "kepala",
+  "cek": "verifikator",
+  "peta": "metodolog",
+  "desain": "metodolog",
+  "hitung": "ekonom",
+  "tafsir": "ekonom",
+  "tulis": "kepala",
+  "review": "pengulas",
+  "revisi": "kepala"
+ },
+ "tata_letak": [
+  [
+   "kepala",
+   "metodolog",
+   "verifikator"
+  ],
+  [
+   "sosiolog",
+   "psikolog",
+   "ekonom"
+  ],
+  [
+   "sejarawan",
+   "ahli_hukum",
+   "pengulas"
+  ]
+ ],
+ "standar_bukti": [
+  "meta-analisis dan tinjauan sistematis",
+  "eksperimen acak (RCT) dan eksperimen lapangan",
+  "studi kuasi-eksperimen dan longitudinal/panel",
+  "survei representatif berskala besar dan data administratif resmi",
+  "studi kualitatif mendalam (etnografi, wawancara) dan studi kasus",
+  "laporan lembaga (pemerintah, organisasi internasional, lembaga riset)",
+  "opini ahli, berita, dan esai"
+ ],
+ "metode": [
+  "survei dan kuesioner tervalidasi",
+  "eksperimen dan kuasi-eksperimen",
+  "analisis data panel dan administratif",
+  "wawancara mendalam dan FGD",
+  "etnografi dan observasi partisipan",
+  "analisis isi dan wacana",
+  "studi arsip dan sejarah",
+  "analisis kebijakan dan hukum"
+ ],
+ "etika": [
+  "persetujuan setelah penjelasan (informed consent)",
+  "anonimitas dan kerahasiaan responden",
+  "perlindungan kelompok rentan (anak, minoritas, korban)",
+  "kepekaan budaya dan agama",
+  "persetujuan komite etik penelitian",
+  "tidak menggeneralisasi stereotip kelompok"
+ ],
+ "contoh_permintaan": [
+  "Apa dampak media sosial terhadap kesehatan mental remaja di Indonesia?",
+  "Tinjau literatur tentang bantuan langsung tunai dan kemiskinan.",
+  "Rancang penelitian tentang pengaruh kerja jarak jauh terhadap keseimbangan kerja-hidup."
+ ]
+}

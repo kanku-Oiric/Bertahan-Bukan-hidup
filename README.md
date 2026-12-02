@@ -178,8 +178,13 @@ Semua state ada di disk, jadi run bisa dilanjutkan kapan saja setelah sesi terpu
     ├── templates/                          paket kerja + arena.html
     ├── references/                         pipeline, rubrik, model data, mode
     └── examples/                           contoh input, contoh run nyata, GIF Clawd
+.claude/agents/kantor-riset-worker.md       pegawai Kantor Riset (subagent)
+.claude/skills/kantor-riset-sosial/         skill Kantor Riset Sosial (hasil susun, jangan diedit)
+.claude/skills/kantor-riset-sains/          skill Kantor Riset Sains (hasil susun, jangan diedit)
+kantor-riset/                               sumber bersama kedua kantor + build.py
 .github/readme/                             visual README ini (make_assets.py)
-.github/scripts/package_skill.py            zip skill untuk Claude.ai
+.github/scripts/package_skill.py            zip skill untuk Claude.ai (semua skill)
+.github/scripts/e2e_arena.js, e2e_kantor.js uji browser arena dan halaman kantor (Playwright, opsional)
 .github/workflows/skill-package.yml         uji + terbitkan zip ke release skill-latest
 ```
 
@@ -192,6 +197,36 @@ python3 .claude/skills/argument-battle-royale/scripts/selftest.py
 ```
 
 Uji ini menjalankan turnamen end-to-end dengan worker sintetis (tanpa LLM) untuk ketiga mode, termasuk skala 1000 petarung. Yang diuji: output yang ditolak lalu diperbaiki, paket yang ditinggalkan, refill petarung, resume dari disk, fallback falsifikasi ke runner-up, arena live, dan deteksi manipulasi.
+
+Kantor Riset:
+
+```bash
+python3 kantor-riset/build.py --check
+python3 .claude/skills/kantor-riset-sosial/scripts/selftest.py
+python3 .claude/skills/kantor-riset-sains/scripts/selftest.py
+```
+
+Selftest kantor menjalankan keempat jenis pekerjaan dan mode tanpa web dengan agen sintetis. Yang diuji: deduplikasi sumber, sumber yang dikeluarkan, putaran review dan revisi, ukuran sampel, statistik terhadap nilai acuan, sitasi palsu dan angka karangan yang ditolak, blokir dan `retry`, deteksi pemalsuan, halaman kantor, dan pembaca XLSX.
+
+## Kantor Riset: sosial dan sains
+
+Repo ini juga berisi dua skill riset: **Kantor Riset Sosial** (`/kantor-riset-sosial`) dan **Kantor Riset Sains** (`/kantor-riset-sains`). Permintaanmu dikerjakan tim agen AI yang masing-masing punya meja, keahlian, dan karakter Gobyet sendiri. Kerja mereka bisa ditonton live sebagai kantor pixel art.
+
+<p align="center">
+  <img src="kantor-riset/preview/kantor-sosial.png" width="380" alt="Kantor Riset Sosial: sembilan pegawai Gobyet di meja masing-masing (Kepala, Metodolog, Pemeriksa, Sosiolog, Psikolog, Ekonom, Sejarawan, Ahli Hukum, Pengulas)">
+  <img src="kantor-riset/preview/kantor-sains.png" width="380" alt="Kantor Riset Sains: delapan pegawai Gobyet (Kepala Lab, Pustakawan, Pemeriksa, Ilmuwan, Statistik, Insinyur, Komputasi, Pengulas)">
+</p>
+
+Alurnya: brief → cari sumber di web → cek sumber → kerja inti → tulis → review ⇄ revisi → laporan. Ada empat jenis keluaran:
+
+| Jenis | Contoh permintaan | Yang dijaga mesin |
+|---|---|---|
+| Laporan riset bersumber | `/kantor-riset-sosial Apa dampak media sosial terhadap kesehatan mental remaja?` | sumber digabung dan dicek ulang, sitasi `[S#]` hanya ke sumber yang lolos |
+| Tinjauan literatur | `/kantor-riset-sains Tinjau literatur baterai natrium-ion` | tema, konsensus, perdebatan, dan kesenjangan berbasis sumber |
+| Desain penelitian | `/kantor-riset-sosial Rancang penelitian kerja jarak jauh dan kesejahteraan` | ukuran sampel dihitung dengan rumus baku (setara G*Power) |
+| Analisis data | `/kantor-riset-sains Apa yang memengaruhi hasil panen? data=panen.csv` | statistik (deskriptif, korelasi, Welch t/ANOVA, chi-kuadrat, regresi) dihitung mesin dari CSV/XLSX; data mentah tidak dikirim ke agen |
+
+Kedua skill disusun dari sumber bersama di [`kantor-riset/`](kantor-riset) oleh `python3 kantor-riset/build.py`, dan zip-nya ikut terbit di release `skill-latest` ([`kantor-riset-sosial.zip`](https://github.com/kanku-Oiric/Bertahan-Bukan-hidup/releases/download/skill-latest/kantor-riset-sosial.zip), [`kantor-riset-sains.zip`](https://github.com/kanku-Oiric/Bertahan-Bukan-hidup/releases/download/skill-latest/kantor-riset-sains.zip)). Dokumentasinya ada di [`.claude/skills/kantor-riset-sosial/README.md`](.claude/skills/kantor-riset-sosial/README.md) dan [`.claude/skills/kantor-riset-sains/README.md`](.claude/skills/kantor-riset-sains/README.md).
 
 ## Batasan
 

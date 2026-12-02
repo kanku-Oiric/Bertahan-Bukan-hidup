@@ -1,0 +1,299 @@
+{
+ "format": "kantor-riset-gobyet/1",
+ "canvas": {
+  "w": 64,
+  "h": 64
+ },
+ "anchor": {
+  "x": 28,
+  "baseline": 59,
+  "facing": "right"
+ },
+ "source": {
+  "repo": "kanku-Oiric/Gobyet",
+  "path": "v2",
+  "commit": "d24d0cb"
+ },
+ "chars": {
+  "scientist": {
+   "name": "Scientist Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/scientist/defeat.png"
+    },
+    "experiment": {
+     "n": 12,
+     "ms": 110,
+     "loop": true,
+     "label": "menuang dari labu ke labu, kepulan kecil",
+     "sheet": "sheets/scientist/experiment.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 130,
+     "loop": true,
+     "label": "jas lab panjang, labu bergelembung, papan klip",
+     "sheet": "sheets/scientist/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/scientist/victory.png"
+    }
+   }
+  },
+  "engineer": {
+   "name": "Engineer Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "build": {
+     "n": 6,
+     "ms": 100,
+     "loop": true,
+     "label": "membangun: mengetuk balok",
+     "sheet": "sheets/engineer/build.png"
+    },
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/engineer/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 130,
+     "loop": true,
+     "label": "helm proyek, rompi oranye, kunci pas",
+     "sheet": "sheets/engineer/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/engineer/victory.png"
+    }
+   }
+  },
+  "academic": {
+   "name": "Academic Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/academic/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "toga hitam, buku tebal",
+     "sheet": "sheets/academic/idle.png"
+    },
+    "lecture": {
+     "n": 12,
+     "ms": 120,
+     "loop": true,
+     "label": "mengajar di depan papan",
+     "sheet": "sheets/academic/lecture.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/academic/victory.png"
+    }
+   }
+  },
+  "hacker": {
+   "name": "Hacker Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "attack": {
+     "n": 12,
+     "ms": 80,
+     "loop": false,
+     "label": "mengetik serangan: kode hijau menyala",
+     "sheet": "sheets/hacker/attack.png"
+    },
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "laptop error, terduduk lesu",
+     "sheet": "sheets/hacker/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "hoodie, laptop, terminal hijau bergulir",
+     "sheet": "sheets/hacker/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "laptop diangkat, terminal OK",
+     "sheet": "sheets/hacker/victory.png"
+    }
+   }
+  },
+  "mathematician": {
+   "name": "Mathematician Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/mathematician/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "papan tulis berkaki dengan rumus di samping",
+     "sheet": "sheets/mathematician/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/mathematician/victory.png"
+    },
+    "write": {
+     "n": 12,
+     "ms": 110,
+     "loop": true,
+     "label": "menulis rumus dengan kapur",
+     "sheet": "sheets/mathematician/write.png"
+    }
+   }
+  },
+  "researcher": {
+   "name": "Researcher Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "compare": {
+     "n": 12,
+     "ms": 130,
+     "loop": true,
+     "label": "membandingkan sumber",
+     "sheet": "sheets/researcher/compare.png"
+    },
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/researcher/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "memeluk tumpukan buku",
+     "sheet": "sheets/researcher/idle.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/researcher/victory.png"
+    }
+   }
+  },
+  "skeptic": {
+   "name": "Skeptic Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/skeptic/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "alis terangkat, monokel, kaca pembesar",
+     "sheet": "sheets/skeptic/idle.png"
+    },
+    "inspect": {
+     "n": 14,
+     "ms": 150,
+     "loop": false,
+     "label": "melihat klaim, diam, menyipit, menunjuk premis",
+     "sheet": "sheets/skeptic/inspect.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/skeptic/victory.png"
+    }
+   }
+  },
+  "detective": {
+   "name": "Detective Gobyet",
+   "victory": "victory",
+   "defeat": "defeat",
+   "states": {
+    "defeat": {
+     "n": 16,
+     "ms": 120,
+     "loop": false,
+     "label": "duduk lesu, prop terjatuh, menghela napas",
+     "sheet": "sheets/detective/defeat.png"
+    },
+    "idle": {
+     "n": 12,
+     "ms": 140,
+     "loop": true,
+     "label": "topi deerstalker, mantel berjubah, kaca pembesar",
+     "sheet": "sheets/detective/idle.png"
+    },
+    "point": {
+     "n": 10,
+     "ms": 110,
+     "loop": false,
+     "label": "menunjuk pelaku",
+     "sheet": "sheets/detective/point.png"
+    },
+    "victory": {
+     "n": 16,
+     "ms": 110,
+     "loop": true,
+     "label": "prop diangkat, lompat kecil",
+     "sheet": "sheets/detective/victory.png"
+    }
+   }
+  }
+ }
+}

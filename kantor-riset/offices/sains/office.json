@@ -1,0 +1,138 @@
+{
+ "id": "sains",
+ "nama": "Kantor Riset Sains",
+ "slogan": "Hipotesis, data, dan bukti yang bisa diuji ulang.",
+ "bidang": "ilmu alam, matematika, teknik, dan sains komputasi: fisika, kimia, biologi, kesehatan, ilmu bumi dan lingkungan, teknologi",
+ "warna": {
+  "lantai": "#b9d3dc",
+  "lantai2": "#a8c5d0",
+  "dinding": "#2f4f63",
+  "dinding2": "#223b4b",
+  "aksen": "#2fa37a",
+  "meja": "#d6dde2",
+  "meja2": "#9aa8b2"
+ },
+ "staf": {
+  "kepala": {
+   "char": "academic",
+   "nama": "Kepala Lab",
+   "label": "Kepala Lab",
+   "keahlian": "filsafat dan metode ilmiah, perumusan masalah, sintesis dan penulisan laporan",
+   "kerja": "lecture"
+  },
+  "metodolog": {
+   "char": "researcher",
+   "nama": "Pustakawan Riset",
+   "label": "Pustakawan",
+   "keahlian": "penelusuran literatur ilmiah, tinjauan sistematis, desain studi",
+   "kerja": "compare"
+  },
+  "verifikator": {
+   "char": "detective",
+   "nama": "Pemeriksa Sumber",
+   "label": "Pemeriksa",
+   "keahlian": "verifikasi sumber, kutipan, dan data",
+   "kerja": "point"
+  },
+  "ilmuwan": {
+   "char": "scientist",
+   "nama": "Ilmuwan Eksperimen",
+   "label": "Ilmuwan",
+   "keahlian": "fisika, kimia, biologi, kesehatan; desain eksperimen laboratorium dan lapangan",
+   "kerja": "experiment"
+  },
+  "matematikawan": {
+   "char": "mathematician",
+   "nama": "Matematikawan & Statistikawan",
+   "label": "Statistik",
+   "keahlian": "matematika, statistik, pemodelan, analisis data dan ukuran sampel",
+   "kerja": "write"
+  },
+  "insinyur": {
+   "char": "engineer",
+   "nama": "Insinyur",
+   "label": "Insinyur",
+   "keahlian": "teknik dan teknologi terapan, energi, material, infrastruktur",
+   "kerja": "build"
+  },
+  "komputasi": {
+   "char": "hacker",
+   "nama": "Ilmuwan Komputasi",
+   "label": "Komputasi",
+   "keahlian": "komputasi, simulasi, AI dan data skala besar",
+   "kerja": "attack"
+  },
+  "pengulas": {
+   "char": "skeptic",
+   "nama": "Pengulas",
+   "label": "Pengulas",
+   "keahlian": "telaah sejawat, reprodusibilitas, statistik yang keliru, klaim berlebihan",
+   "kerja": "inspect"
+  }
+ },
+ "spesialis": [
+  "ilmuwan",
+  "matematikawan",
+  "insinyur",
+  "komputasi",
+  "metodolog"
+ ],
+ "peran": {
+  "brief": "kepala",
+  "cek": "verifikator",
+  "peta": "metodolog",
+  "desain": "matematikawan",
+  "hitung": "matematikawan",
+  "tafsir": "matematikawan",
+  "tulis": "kepala",
+  "review": "pengulas",
+  "revisi": "kepala"
+ },
+ "tata_letak": [
+  [
+   "kepala",
+   "metodolog",
+   "verifikator"
+  ],
+  [
+   "ilmuwan",
+   "matematikawan",
+   "insinyur"
+  ],
+  [
+   "komputasi",
+   "pengulas"
+  ]
+ ],
+ "standar_bukti": [
+  "meta-analisis dan tinjauan sistematis (mis. Cochrane, tinjauan berkala jurnal bereputasi)",
+  "eksperimen terkontrol dan uji klinis acak yang direplikasi",
+  "studi observasional besar dan data pengukuran instrumen resmi",
+  "artikel jurnal peer-review tunggal",
+  "laporan lembaga ilmiah (IPCC, WHO, badan standar, akademi sains)",
+  "preprint (belum ditelaah sejawat) dan prosiding",
+  "berita sains, siaran pers, dan opini"
+ ],
+ "metode": [
+  "eksperimen terkontrol dan uji acak",
+  "pengukuran dan kalibrasi instrumen",
+  "pemodelan matematis dan statistik",
+  "simulasi komputer",
+  "studi observasional dan kohort",
+  "meta-analisis",
+  "uji reprodusibilitas dan replikasi"
+ ],
+ "etika": [
+  "keselamatan laboratorium dan lapangan",
+  "etika penelitian manusia (informed consent, komite etik)",
+  "kesejahteraan hewan coba (prinsip 3R)",
+  "integritas data: tanpa fabrikasi, falsifikasi, atau p-hacking",
+  "keterbukaan data dan kode",
+  "dampak lingkungan"
+ ],
+ "contoh_permintaan": [
+  "Seberapa kuat bukti bahwa mikroplastik berbahaya bagi kesehatan manusia?",
+  "Tinjau literatur tentang baterai natrium-ion sebagai pengganti litium-ion.",
+  "Rancang eksperimen untuk menguji pengaruh suhu terhadap laju fotosintesis."
+ ]
+}
